@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Informe de la caracterización Quindío</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Inter:wght@400..700&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* Plan: página de papel cálido con cabecera blanca flotante. Portada: titular a la izquierda y mosaico de
+     tres columnas en movimiento a la derecha. Debajo, nueve paradas numeradas. Rojo, amarillo y azul
+     significan siempre fase 1, fase 2 y fase 3; la tinta es el total. */
+  --paper:#f5f4ef; --ink:#0f0f0e; --card-dark:#151515; --card-cream:#f9f6f1; --white:#ffffff;
+  --red:#ef5d44; --yellow:#fcdd71; --blue:#9fd5f7;
+  --muted:#62615d; --line:rgba(15,15,14,.16); --line-soft:rgba(15,15,14,.08); --search:#e8e7e2;
+  --on-dark:#f5f4ef; --on-dark-muted:#b9b7b0; --line-dark:rgba(255,255,255,.16);
+  --display:"Archivo","Arial Black",Impact,system-ui,sans-serif;
+  --sans:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  --r:22px; --gut:40px; --hh:142px; --col:205px; --gap:13px;
+  --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+  color-scheme:light;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased;text-rendering:geometricPrecision;overflow-x:hidden}
+a{color:inherit}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:3px solid #3b82f6;outline-offset:3px;border-radius:4px}
+ul,ol{list-style:none}
+.wrap{max-width:1280px;margin:0 auto;padding:0 var(--gut)}
+.num{font-variant-numeric:tabular-nums}
+
+/* Cabecera */
+.hdr{position:fixed;top:0;left:var(--gut);right:var(--gut);z-index:20;background:var(--white);border-radius:0 0 var(--r) var(--r);box-shadow:0 0 0 1px var(--line-soft),0 16px 36px -24px rgba(15,15,14,.30)}
+.util{display:flex;align-items:center;gap:22px;height:40px;padding:0 24px;border-bottom:1px solid var(--line-soft);font-size:13px;color:var(--muted);overflow:hidden;transition:height .25s ease,opacity .2s ease}
+.util b{color:var(--ink);font-weight:600}
+.util .rule{width:1px;height:18px;background:var(--line)}
+.util .sp{flex:1}
+.util span{white-space:nowrap}
+.nav .only-m{display:none}
+.row{display:flex;align-items:center;gap:26px;height:102px;padding:0 24px;transition:height .25s ease}
+.logo{display:flex;flex-direction:column;gap:3px;text-decoration:none;margin-right:auto}
+.logo b{font-family:var(--display);font-weight:900;font-stretch:85%;font-size:29px;line-height:1;letter-spacing:-.03em;text-transform:uppercase}
+.logo small{font-size:9px;letter-spacing:.09em;color:var(--muted);text-transform:uppercase;font-weight:600}
+.nav{display:flex;align-items:center;gap:22px}
+.nav a{font-size:15px;font-weight:600;text-decoration:none;padding:8px 2px;border-bottom:2px solid transparent}
+.nav a:hover,.nav a[aria-current="true"]{border-bottom-color:var(--ink)}
+.cta{display:flex;align-items:center;gap:6px;text-decoration:none}
+.pill{display:flex;align-items:center;white-space:nowrap;height:56px;padding:0 26px;border-radius:var(--r);background:var(--ink);color:#fff;font-weight:700;font-size:15px}
+.circ{display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:var(--ink);color:#fff;transition:transform .2s ease}
+.cta:hover .circ{transform:translateY(3px)}
+.menu-btn{display:none;align-items:center;gap:10px;font-weight:600;font-size:15px;padding:10px 4px}
+.burger{display:grid;gap:5px;width:22px}.burger i{height:2px;background:var(--ink);border-radius:2px}
+html.scrolled .util{height:0;opacity:0;border-bottom-color:transparent}
+html.scrolled .row{height:74px}
+html.scrolled .pill,html.scrolled .circ{height:46px}html.scrolled .circ{width:46px}
+
+/* Portada */
+.hero{position:relative;height:830px;overflow:hidden}
+.hero-in{position:relative;max-width:1280px;height:100%;margin:0 auto}
+.hero-txt{position:absolute;left:86px;top:186px;width:500px;z-index:2}
+h1{font-family:var(--display);font-weight:900;font-stretch:88%;font-size:80px;line-height:.94;letter-spacing:-.055em;text-transform:uppercase}
+h1 span{display:block}
+.hero-txt p{margin-top:30px;max-width:460px;font-size:18px;line-height:1.48}
+.acts{display:flex;align-items:center;gap:22px;margin-top:30px;flex-wrap:wrap}
+.lnk{display:flex;align-items:center;gap:10px;font-weight:700;text-decoration:none}
+.lnk .circ{width:32px;height:32px}
+.grid{position:absolute;top:0;bottom:0;right:62px;display:flex;gap:var(--gap);width:calc(3*var(--col) + 2*var(--gap))}
+.col{width:var(--col);animation:colDown 46s linear infinite;will-change:transform}
+.col.up{animation-name:colUp}
+.grid:hover .col{animation-play-state:paused}
+.c1{margin-top:-70px}.c2{margin-top:-190px}.c3{margin-top:-110px}
+@keyframes colDown{from{transform:translate3d(0,0,0)}to{transform:translate3d(0,-50%,0)}}
+@keyframes colUp{from{transform:translate3d(0,-50%,0)}to{transform:translate3d(0,0,0)}}
+.cell{position:relative;height:268px;margin-bottom:var(--gap);border-radius:var(--r);padding:22px 20px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden}
+.cell::after{content:"";position:absolute;inset:0;background-image:var(--grain);opacity:.13;mix-blend-mode:multiply;pointer-events:none}
+.cell.red{background:var(--red)}.cell.yellow{background:var(--yellow)}.cell.blue{background:var(--blue)}
+.cell.cream{background:var(--card-cream);box-shadow:inset 0 0 0 1px #e9e6df}
+.cell.dark{background:var(--card-dark);color:var(--on-dark);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)}
+.cell.dark::after{mix-blend-mode:screen;opacity:.05}
+.cell .tg{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+.cell .bn{font-family:var(--display);font-weight:900;font-stretch:80%;font-size:62px;line-height:.9;letter-spacing:-.05em}
+.cell .bn small{font-size:.5em;letter-spacing:-.02em;margin-left:2px}
+.cell .cp{font-size:14px;line-height:1.3;font-weight:500;margin-top:8px}
+
+/* Banda resumen */
+.minute{position:relative;z-index:3;margin:-28px var(--gut) 0;background:var(--card-dark);color:var(--on-dark);border-radius:var(--r);padding:38px 46px 42px}
+.minute h2{font-family:var(--display);font-weight:900;font-stretch:85%;font-size:30px;letter-spacing:-.03em;text-transform:uppercase;line-height:1}
+.minute ol{display:grid;grid-template-columns:repeat(5,1fr);gap:26px;margin-top:26px;counter-reset:m}
+.minute li{counter-increment:m;border-top:1px solid var(--line-dark);padding-top:14px;font-size:15px;line-height:1.45;color:var(--on-dark)}
+.minute li::before{content:counter(m,decimal-leading-zero);display:block;font-family:var(--display);font-weight:800;font-size:15px;color:var(--on-dark-muted);margin-bottom:8px}
+
+/* Paradas */
+.st{padding:96px 0 0;scroll-margin-top:84px}
+.st-h{display:grid;grid-template-columns:120px 1fr;gap:0 24px;align-items:end;border-bottom:2px solid var(--ink);padding-bottom:18px;margin-bottom:34px}
+.st-n{font-family:var(--display);font-weight:900;font-stretch:75%;font-size:74px;line-height:.8;letter-spacing:-.05em}
+h2.t{font-family:var(--display);font-weight:900;font-stretch:85%;font-size:clamp(34px,4.6vw,56px);line-height:.96;letter-spacing:-.045em;text-transform:uppercase;text-wrap:balance}
+.lead{grid-column:2;margin-top:14px;max-width:62ch;font-size:18px;color:#2b2a27}
+h3{font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin-bottom:14px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.card{background:var(--white);border-radius:var(--r);box-shadow:0 0 0 1px var(--line-soft);padding:28px 30px}
+.card.cream{background:var(--card-cream)}
+.card.dark{background:var(--card-dark);color:var(--on-dark)}
+.sub{margin-top:28px}
+.note{font-size:14px;color:var(--muted);margin-top:16px;max-width:80ch}
+.card.dark .note{color:var(--on-dark-muted)}
+.quote{font-size:21px;line-height:1.4;font-weight:500;max-width:60ch}
+
+.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.fact{background:var(--white);border-radius:var(--r);box-shadow:0 0 0 1px var(--line-soft);padding:22px 22px 24px}
+.fact b{display:block;font-family:var(--display);font-weight:900;font-stretch:80%;font-size:58px;line-height:.92;letter-spacing:-.05em}
+.fact b small{font-size:.5em;margin-left:3px;letter-spacing:-.01em}
+.fact strong{display:block;margin-top:10px;font-size:15px;font-weight:700}
+.fact span{display:block;margin-top:4px;font-size:14px;color:var(--muted);line-height:1.4}
+.fact.inv{background:var(--card-dark);color:var(--on-dark)}.fact.inv span{color:var(--on-dark-muted)}
+
+.tbl{width:100%;border-collapse:collapse;font-size:15px}
+.tbl th{text-align:left;font-size:12px;letter-spacing:.09em;text-transform:uppercase;font-weight:700;padding:0 14px 10px 0;border-bottom:1px solid var(--ink)}
+.tbl td{padding:13px 14px 13px 0;border-bottom:1px solid var(--line-soft);vertical-align:top}
+.tbl tr:last-child td{border-bottom:0}
+.tbl td:first-child{font-weight:600}
+.scroll{overflow-x:auto}
+
+.chip{display:inline-flex;align-items:center;gap:7px;padding:5px 12px;border-radius:999px;font-size:13px;font-weight:600;white-space:nowrap;border:1.5px solid var(--ink)}
+.chip::before{content:"";width:9px;height:9px;border-radius:50%;border:1.5px solid currentColor}
+.chip.ok{background:var(--ink);color:#fff}.chip.ok::before{background:#fff;border-color:#fff}
+.chip.rev::before{background:linear-gradient(90deg,var(--ink) 50%,transparent 50%)}
+.chip.pend{border-style:dashed}
+.chip.open::before{display:none}.chip.team::before{background:linear-gradient(90deg,var(--ink) 50%,transparent 50%)}.chip.lock{background:var(--ink);color:#fff}.chip.lock::before{background:#fff;border-color:#fff}
+
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;counter-reset:s}
+.steps li{counter-increment:s;background:var(--white);border-radius:var(--r);box-shadow:0 0 0 1px var(--line-soft);padding:20px 22px;font-size:15.5px;line-height:1.45}
+.steps li::before{content:counter(s);display:block;font-family:var(--display);font-weight:900;font-size:30px;line-height:1;margin-bottom:10px}
+
+/* Leyenda y barras */
+.lg{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:13px;font-weight:600;margin-bottom:16px}
+.lg i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px;box-shadow:inset 0 0 0 1.5px var(--ink)}
+.f1{background:var(--red)}.f2{background:var(--yellow)}.f3{background:var(--blue)}.ft{background:var(--ink)}
+.sa{background:var(--ink)}.sb{background:#8d8b85}.sc{background:#dedcd4}
+.hb{display:grid;grid-template-columns:118px 1fr 58px;gap:12px;align-items:center;padding:6px 0;font-size:14.5px}
+.hb .tr{display:flex;height:18px;border-radius:5px;background:var(--line-soft);overflow:hidden}
+.hb .tr i{display:block;height:100%}
+.hb .v{text-align:right;font-weight:700}
+.hb.zero{color:var(--muted)}
+.months{display:grid;grid-template-columns:repeat(8,1fr);gap:8px;align-items:end;height:190px;margin-top:6px}
+.months div{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;gap:6px;font-size:12.5px}
+.months i{display:block;width:100%;border-radius:5px 5px 0 0;box-shadow:inset 0 0 0 1.5px var(--ink)}
+.months b{font-weight:700}.months span{color:var(--muted)}
+.ph{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.phc{border-radius:var(--r);padding:22px 22px 24px;box-shadow:inset 0 0 0 1.5px var(--ink)}
+.phc b{display:block;font-family:var(--display);font-weight:900;font-stretch:80%;font-size:58px;line-height:.92;letter-spacing:-.05em;margin-top:18px}
+.phc .k{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+.phc .d{font-size:14.5px;font-weight:500}
+.phc .stk{display:flex;height:16px;border-radius:5px;overflow:hidden;margin:16px 0 8px;box-shadow:0 0 0 1.5px var(--ink)}
+.phc .stk i{display:block;height:100%}
+.phc .s{font-size:13.5px;line-height:1.4}
+
+/* Explorador */
+.ex{display:grid;grid-template-columns:360px 1fr;gap:28px;align-items:start}
+.ex-d{position:sticky;top:98px;background:var(--card-dark);color:var(--on-dark);border-radius:var(--r);padding:28px 28px 30px}
+.ex-d .k{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--on-dark-muted)}
+.ex-d h4{font-size:21px;line-height:1.25;font-weight:700;margin-top:8px}
+.ex-d .big{font-family:var(--display);font-weight:900;font-stretch:80%;font-size:84px;line-height:.9;letter-spacing:-.05em;margin-top:18px}
+.ex-d .big small{font-size:.42em;margin-left:4px}
+.ex-d .tri{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:20px}
+.ex-d .tri div{border-radius:12px;padding:10px 12px;color:var(--ink)}
+.ex-d .tri span{display:block;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.ex-d .tri b{font-family:var(--display);font-weight:900;font-size:24px;letter-spacing:-.03em}
+.ex-d .rule{font-size:14px;color:var(--on-dark-muted);margin-top:18px}
+.ex-d .cite{margin-top:10px;padding:14px 16px;border-radius:12px;background:#232321;font-size:15.5px;line-height:1.45}
+.copy{margin-top:14px;display:inline-flex;align-items:center;gap:8px;height:42px;padding:0 18px;border-radius:999px;background:var(--on-dark);color:var(--ink);font-weight:700;font-size:14px}
+.copy:hover{background:#fff}
+.bar-ctl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
+.seg{display:inline-flex;border-radius:999px;box-shadow:inset 0 0 0 1.5px var(--ink);overflow:hidden}
+.seg button{padding:9px 16px;font-size:14px;font-weight:600}
+.seg button[aria-pressed="true"],.seg button[aria-selected="true"]{background:var(--ink);color:#fff}
+.tog{padding:9px 16px;border-radius:999px;font-size:14px;font-weight:600;box-shadow:inset 0 0 0 1.5px var(--ink)}
+.tog[aria-pressed="true"]{background:var(--ink);color:#fff}
+.axis{display:grid;grid-template-columns:230px 1fr 74px;gap:14px;font-size:12px;color:var(--muted);padding:0 14px 6px}
+.axis .sc{position:relative;height:16px;background:none}
+.axis .sc span{position:absolute;transform:translateX(-50%)}
+.ind{display:grid;grid-template-columns:230px 1fr 74px;gap:14px;align-items:center;width:100%;text-align:left;padding:11px 14px;border-radius:12px;border-bottom:1px solid var(--line-soft)}
+.ind:hover{background:var(--white)}
+.ind[aria-pressed="true"]{background:var(--white);box-shadow:0 0 0 1.5px var(--ink);border-bottom-color:transparent}
+.ind .nm{font-size:14.5px;font-weight:600;line-height:1.25}
+.ind .nm small{display:block;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
+.ind .trk{position:relative;height:22px;background:repeating-linear-gradient(90deg,var(--line) 0 1px,transparent 1px 25%);border-right:1px solid var(--line)}
+.ind .band{position:absolute;top:8px;height:6px;border-radius:3px;background:rgba(15,15,14,.22)}
+.ind .dot{position:absolute;top:4px;width:14px;height:14px;margin-left:-7px;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--ink)}
+.ind .tk{position:absolute;top:0;width:3px;height:22px;margin-left:-1.5px;background:var(--ink);border-radius:2px}
+.ind .rg{text-align:right;font-size:14px;font-weight:700}
+.ind .rg small{display:block;font-size:11px;font-weight:600;color:var(--muted)}
+.ind .rg.hi{position:relative}.ind .rg.hi b{background:var(--ink);color:#fff;border-radius:6px;padding:1px 7px}
+
+/* Pestañas */
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.tabs button{padding:11px 18px;border-radius:999px;font-size:15px;font-weight:600;box-shadow:inset 0 0 0 1.5px var(--ink)}
+.tabs button[aria-selected="true"]{background:var(--ink);color:#fff}
+.bl{display:grid;grid-template-columns:minmax(120px,190px) 1fr 54px;gap:12px;align-items:center;padding:5px 0;font-size:14.5px}
+.bl .tr{height:12px;border-radius:6px;background:var(--line-soft)}
+.bl .tr i{display:block;height:100%;border-radius:6px;background:var(--ink)}
+.bl .v{text-align:right;font-weight:700}
+.bl .tr i.sb{background:#8d8b85}.bl .tr i.sc{background:#dedcd4}
+.bl.wide{grid-template-columns:minmax(160px,430px) 1fr 54px}
+.uni{display:grid;gap:14px}
+.uni .u{display:grid;grid-template-columns:150px 1fr;gap:18px;align-items:center}
+.uni b{font-family:var(--display);font-weight:900;font-stretch:80%;font-size:40px;letter-spacing:-.04em;line-height:1}
+.uni .tr{height:26px;border-radius:7px;background:var(--line-soft);position:relative}
+.uni .tr i{display:block;height:100%;border-radius:7px;background:var(--ink)}
+.uni .tr i.me{background:var(--red);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.uni p{grid-column:2;font-size:14px;color:var(--muted);margin-top:-8px}
+
+.axes{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.ax{background:var(--white);border-radius:var(--r);box-shadow:0 0 0 1px var(--line-soft);padding:22px;display:flex;flex-direction:column;gap:12px}
+.ax .n{font-family:var(--display);font-weight:900;font-size:17px;text-transform:uppercase;letter-spacing:-.01em}
+.ax .k{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.ax p{font-size:15px;line-height:1.45}
+.ax .pr{margin-top:auto;border-top:1px solid var(--line);padding-top:12px}
+.was{color:var(--muted);text-decoration:line-through;text-decoration-thickness:1.5px}
+
+.pieces{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.pc{background:var(--white);border-radius:var(--r);box-shadow:0 0 0 1px var(--line-soft);padding:20px 20px 22px;display:flex;flex-direction:column;gap:8px;transition:opacity .2s ease}
+.pc.off{opacity:.28}
+.pc .code{font-family:var(--display);font-weight:900;font-stretch:80%;font-size:30px;letter-spacing:-.03em;line-height:1}
+.pc strong{font-size:16px;line-height:1.25}
+.pc p{font-size:14.5px;color:var(--muted);line-height:1.4;flex:1}
+.pc .chip{align-self:flex-start;margin-top:6px}
+.lst{display:grid;gap:0;counter-reset:l}
+.lst li{counter-increment:l;display:grid;grid-template-columns:34px 1fr;gap:6px;padding:11px 0;border-bottom:1px solid var(--line-soft);font-size:15.5px;line-height:1.4}
+.lst li:last-child{border-bottom:0}
+.lst li::before{content:counter(l);font-family:var(--display);font-weight:900;font-size:17px}
+.card.dark .lst li{border-bottom-color:var(--line-dark)}
+.route{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:6px}
+.rt{position:relative;padding:26px 22px 0 0}
+.rt::before{content:"";position:absolute;top:6px;left:0;right:0;height:2px;background:var(--ink)}
+.rt::after{content:"";position:absolute;top:0;left:0;width:14px;height:14px;border-radius:50%;background:var(--paper);box-shadow:inset 0 0 0 2px var(--ink)}
+.rt.now::after{background:var(--ink)}
+.rt .w{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+.rt strong{display:block;margin-top:6px;font-size:17px;line-height:1.25}
+.rt p{font-size:14.5px;color:var(--muted);margin-top:6px;line-height:1.4}
+.rt em{display:block;font-style:normal;font-size:14px;font-weight:600;margin-top:8px}
+.needs{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.need{border-radius:var(--r);padding:24px;box-shadow:inset 0 0 0 1.5px var(--ink)}
+.need b{font-family:var(--display);font-weight:900;font-size:44px;line-height:.9}
+.need strong{display:block;margin-top:12px;font-size:18px}
+.need p{font-size:15px;margin-top:6px;line-height:1.4}
+footer{margin-top:110px;background:var(--card-dark);color:var(--on-dark-muted);font-size:14px;padding:38px 0 46px}
+footer b{color:var(--on-dark);font-weight:600}
+footer .wrap{display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between}
+
+/* Tableta y teléfono */
+@media (max-width:1180px){
+  :root{--gut:24px;--col:176px}
+  .hero-txt{left:24px;width:440px}h1{font-size:66px}
+  .grid{right:24px}
+  .nav{gap:16px}.nav a{font-size:14px}
+  .minute ol{grid-template-columns:repeat(3,1fr)}
+  .axes,.pieces{grid-template-columns:repeat(2,1fr)}
+  .ex{grid-template-columns:300px 1fr}
+  .axis,.ind{grid-template-columns:180px 1fr 66px}
+}
+@media (max-width:1080px){
+  .nav{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;align-items:stretch;gap:0;background:var(--white);border-radius:0 0 var(--r) var(--r);box-shadow:0 0 0 1px var(--line-soft),0 24px 36px -24px rgba(15,15,14,.3);padding:6px 24px 16px}
+  .hdr[data-open] .nav{display:flex}
+  .nav a{padding:13px 0;border-bottom:1px solid var(--line-soft);font-size:16px}
+  .menu-btn{display:flex}
+  .nav .only-m{display:block}
+}
+@media (max-width:900px){
+  :root{--hh:112px;--col:31%;--gap:10px;--r:18px}
+  .util .hide{display:none}
+  .row{height:72px}
+  .pill{height:46px;padding:0 18px}.circ{width:46px;height:46px}.cta .circ{display:none}
+  .hero{height:auto;padding-top:calc(var(--hh) + 34px)}
+  .hero-in{height:auto}
+  .hero-txt{position:static;width:auto;padding:0 var(--gut)}
+  h1{font-size:clamp(44px,12.5vw,72px)}
+  .grid{position:relative;right:auto;top:auto;bottom:auto;width:auto;height:330px;margin:34px var(--gut) 0;overflow:hidden;border-radius:var(--r);justify-content:space-between}
+  .c1{margin-top:-60px}.c2{margin-top:-150px}.c3{margin-top:-100px}
+  .cell{height:190px;padding:14px 12px}.cell .bn{font-size:clamp(28px,8vw,44px)}.cell .cp{font-size:12px}.cell .tg{font-size:9.5px}
+  .minute{margin-top:-18px;padding:28px 24px 30px}.minute ol{grid-template-columns:1fr 1fr;gap:18px}
+  .st{padding-top:72px}.st-h{grid-template-columns:76px 1fr}.st-n{font-size:52px}.lead{grid-column:1/-1}
+  .two,.ex{grid-template-columns:1fr}.ex-d{position:static}
+  .facts{grid-template-columns:1fr 1fr}.steps,.ph,.needs{grid-template-columns:1fr}
+  .route{grid-template-columns:1fr 1fr;gap:26px 0}
+}
+@media (max-width:560px){
+  :root{--gut:16px}
+  body{font-size:16px}
+  .util{padding:0 16px;gap:10px;font-size:11.5px}.util .hide-s{display:none}.hdr .cta{display:none}.row{padding:0 16px;gap:12px}
+  .logo b{font-size:21px}.logo small{display:none}
+  .minute ol{grid-template-columns:1fr}
+  .axes,.pieces,.route{grid-template-columns:1fr}
+  .facts{gap:10px}.fact{padding:16px 14px 18px}.fact b{font-size:38px}.fact strong{font-size:14px}.fact span{font-size:13px}.phc b{font-size:48px}
+  .card{padding:22px 18px}
+  .hb{grid-template-columns:92px 1fr 44px;font-size:13.5px}
+  .bl,.bl.wide{grid-template-columns:1fr 54px}.bl .tr{grid-column:1/-1;order:3}
+  .axis{display:none}
+  .ind{grid-template-columns:1fr 64px;padding:11px 8px}.ind .trk{grid-column:1/-1;order:3}
+  .uni .u{grid-template-columns:1fr}.uni p{grid-column:1}
+  .ex-d .big{font-size:68px}
+}
+@media (prefers-reduced-motion:reduce){.col{animation:none}html{scroll-behavior:auto}*{transition:none!important}}
+
+/* v2 */
+.read{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.rc{background:var(--white);border-radius:var(--r);box-shadow:0 0 0 1px var(--line-soft);padding:24px;display:flex;flex-direction:column;gap:12px}
+.rc.dk{background:var(--card-dark);color:var(--on-dark)}
+.rn{font-family:var(--display);font-weight:900;font-size:30px;line-height:1}
+.rc strong{font-size:18px;line-height:1.25}
+.rc .eq{font-size:16px;line-height:1.45}
+.rc .res{font-family:var(--display);font-weight:900;font-stretch:80%;font-size:64px;letter-spacing:-.05em;line-height:.9;margin-top:auto}
+.rc .sm{font-size:14px;color:var(--muted);line-height:1.4}.rc.dk .sm{color:var(--on-dark-muted)}
+.rc.dk .eq{font-size:17px}.rc.dk .eq b{background:var(--on-dark);color:var(--ink);padding:1px 6px;border-radius:5px;font-weight:600;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.tri3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.tri3 div{border-radius:12px;padding:10px 10px 12px;box-shadow:inset 0 0 0 1.5px var(--ink)}
+.tri3 span{display:block;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.tri3 b{display:block;font-family:var(--display);font-weight:900;font-size:22px;letter-spacing:-.03em;margin-top:2px}
+.tri3 small{font-size:12px}
+.key{display:grid;grid-template-columns:1fr 1fr;gap:10px 22px;background:var(--white);border-radius:16px;box-shadow:0 0 0 1px var(--line-soft);padding:16px 18px;margin-bottom:16px;font-size:14px;line-height:1.35}
+.key>div{display:grid;grid-template-columns:54px 1fr;gap:10px;align-items:center}
+.ki{display:flex;align-items:center;justify-content:center;height:22px}
+.ki .tk{width:3px;height:22px;background:var(--ink);border-radius:2px}
+.ki .dot{width:14px;height:14px;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--ink);margin:0 -1.5px}
+.ki .band{width:46px;height:6px;border-radius:3px;background:rgba(15,15,14,.22)}
+.ki b{background:var(--ink);color:#fff;border-radius:6px;padding:1px 7px;font-size:13px}
+.dots li{position:relative;padding:10px 0 10px 22px;border-bottom:1px solid var(--line-soft);font-size:15.5px;line-height:1.45}
+.dots li:last-child{border-bottom:0}
+.dots li::before{content:"";position:absolute;left:2px;top:18px;width:8px;height:8px;border-radius:50%;background:var(--ink)}
+.card.dark .dots li{border-bottom-color:var(--line-dark)}.card.dark .dots li::before{background:var(--on-dark)}
+.dots.cols{display:grid;grid-template-columns:1fr 1fr;gap:0 34px}
+.phc dl{display:grid;grid-template-columns:1fr auto;gap:6px 12px;margin-top:16px;padding-top:14px;border-top:1.5px solid var(--ink);font-size:14px}
+.phc dd{font-weight:700;text-align:right}
+.months.w7{grid-template-columns:repeat(7,1fr)}
+.ex-d .cnt{font-size:15px;color:var(--on-dark-muted);margin-top:8px}.ex-d .cnt b{color:var(--on-dark)}
+.ex-d .tri small{display:block;font-size:11.5px;font-weight:600}
+.bl.sup{grid-template-columns:minmax(120px,170px) 1fr 112px}
+@media (max-width:900px){.read,.dots.cols{grid-template-columns:1fr}}
+@media (max-width:560px){.key{grid-template-columns:1fr}.bl.sup{grid-template-columns:1fr 112px}}
+</style>
+</head>
+<body>
+
+<header class="hdr" id="hdr">
+  <div class="util">
+    <span><b>Secretaría de Familia</b><span class="hide-s"> · Gobernación del Quindío</span></span>
+    <span class="sp"></span>
+    <span>Corte: <b>29 de noviembre de 2026</b></span>
+  </div>
+  <div class="row">
+    <a class="logo" href="#inicio" aria-label="Caracterización Quindío, ir al inicio">
+      <b>Caracterización Quindío</b>
+      <small>Población Negra, Afrocolombiana, Raizal y Palenquera</small>
+    </a>
+    <nav class="nav" id="nav" aria-label="Paradas del informe">
+      <a href="#encargo">Encargo</a>
+      <a href="#recoleccion">Recolección</a>
+      <a href="#base">Base</a>
+      <a href="#cifras">Cifras</a>
+      <a href="#calidad">Calidad</a>
+      <a href="#politica">Política</a>
+      <a href="#resultados" class="only-m">Resultados</a>
+    </nav>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="nav"><span class="burger" aria-hidden="true"><i></i><i></i><i></i></span>Menú</button>
+    <a class="cta" href="#resultados" aria-label="Ir a los resultados">
+      <span class="pill">Ver resultados</span>
+      <span class="circ" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3v12M4 10l5 5 5-5"/></svg></span>
+    </a>
+  </div>
+</header>
+
+<main id="inicio">
+<section class="hero" aria-label="Portada">
+  <div class="hero-in">
+    <div class="hero-txt">
+      <h1><span>Un archivo</span><span>de 1.247</span><span>hogares</span><span>del Quindío</span></h1>
+      <p>Informe de la caracterización sociodemográfica de la población Negra, Afrocolombiana, Raizal y Palenquera del Quindío. Explica qué pide el contrato, cómo se recogió la información, qué contiene la base y qué muestran los resultados, con corte al <b>29 de noviembre de 2026</b>.</p>
+      <div class="acts">
+        <a class="cta" href="#encargo"><span class="pill">Empezar el recorrido</span><span class="circ" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3v12M4 10l5 5 5-5"/></svg></span></a>
+        <a class="lnk" href="#resultados">Ver los resultados <span class="circ" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h12M10 4l5 5-5 5"/></svg></span></a>
+      </div>
+    </div>
+    <div class="grid" id="grid" aria-hidden="true"></div>
+  </div>
+</section>
+
+<section class="minute" aria-labelledby="min-t">
+  <h2 id="min-t">El informe en un minuto</h2>
+  <ol>
+    <li>Se encuestaron 1.247 hogares, que suman 2.973 personas, en 11 de los 12 municipios del Quindío.</li>
+    <li>Las encuestas se hicieron en tres temporadas, que aquí se llaman fases: octubre a diciembre de 2025, febrero y marzo de 2026, y abril y mayo de 2026.</li>
+    <li>Todos los porcentajes se calculan sobre los 1.247 hogares. Ejemplo: 665 hogares se declaran víctimas del conflicto, es decir, el 53,3 %.</li>
+    <li>Algunos resultados cambian según la fase en que se hizo la encuesta. Cuando la diferencia pasa de 10 puntos, el informe lo advierte junto a la cifra.</li>
+    <li>No se eliminó ningún registro. Las respuestas que se contradicen quedaron señaladas para que la Secretaría las revise.</li>
+  </ol>
+</section>
+
+<div class="wrap">
+
+<!-- 01 -->
+<section class="st" id="encargo">
+  <div class="st-h"><span class="st-n">01</span><h2 class="t">El encargo</h2>
+    <p class="lead">Un contrato de prestación de servicios profesionales con la Secretaría de Familia. Parte de las encuestas que ya se aplicaron en campo y pide convertirlas en bases ordenadas, un análisis, un informe final y una propuesta de plan de acción.</p></div>
+  <div class="card cream"><h3>Objeto del contrato</h3>
+    <p class="quote">Desarrollar el proceso técnico e investigativo de la recolección de datos sociodemográficos, que permita ajustar y adoptar los instrumentos de planificación de la política pública de las comunidades Negras, Afrocolombianas, Raizales y Palenqueras del Quindío.</p></div>
+  <div class="facts sub">
+    <div class="fact"><b class="num">47</b><strong>días calendario</strong><span>Sin pasar de la vigencia fiscal 2026.</span></div>
+    <div class="fact"><b class="num">6</b><strong>obligaciones específicas</strong><span>Cláusula segunda, numeral 2.1.</span></div>
+    <div class="fact"><b class="num">2</b><strong>pagos, por tiempo</strong><span>A los 30 días y al cierre, cada uno con informe de actividades.</span></div>
+    <div class="fact inv"><b class="num">0</b><strong>encuestas nuevas</strong><span>El contrato no pide volver a campo.</span></div>
+  </div>
+  <div class="card sub"><h3>Las seis obligaciones y en qué va cada una</h3>
+    <div class="scroll"><table class="tbl" id="oblig"><thead><tr><th>N.º</th><th>Obligación</th><th>En qué va</th><th>Estado</th></tr></thead><tbody></tbody></table></div>
+    <p class="note">El componente cualitativo no es un documento aparte: son capítulos del informe final. Se construye con las respuestas abiertas de la encuesta y se completa cuando la Comisión Consultiva Departamental lo valida.</p>
+  </div>
+</section>
+
+<!-- 02 -->
+<section class="st" id="insumos">
+  <div class="st-h"><span class="st-n">02</span><h2 class="t">Los insumos y la depuración</h2>
+    <p class="lead">La Secretaría entregó siete archivos del levantamiento, además de la ordenanza de la política pública y una carpeta de evidencias. Con ellos se ordenó la base en seis pasos, sin eliminar ningún registro.</p></div>
+  <div class="card"><h3>Lo que se recibió y para qué sirvió</h3>
+    <div class="scroll"><table class="tbl" id="recibido"><thead><tr><th>Archivo</th><th>Qué contiene</th><th>Para qué sirvió</th></tr></thead><tbody></tbody></table></div>
+    <p class="note">En este informe, «informe preliminar» es siempre el documento «Informe final 1» que elaboró el equipo de campo y que la Secretaría entregó junto con las bases. No es un documento de internet ni una versión anterior de este informe.</p></div>
+  <div class="sub"><h3>Seis pasos de la depuración</h3>
+    <ol class="steps">
+      <li>Unificar las categorías escritas de forma distinta y vaciar los valores imposibles.</li>
+      <li>Registrar a Barcelona como corregimiento de Calarcá, en una columna aparte.</li>
+      <li>Abrir las preguntas de respuesta múltiple en variables separadas.</li>
+      <li>Unir cada integrante con su hogar y asignar identificadores anónimos.</li>
+      <li>Buscar cada hogar en los formularios originales y en la base Access, para saber qué respaldo tiene.</li>
+      <li>Señalar cada inconsistencia en su fila, sin corregirla por suposición.</li>
+    </ol></div>
+</section>
+
+<!-- 03 -->
+<section class="st" id="recoleccion">
+  <div class="st-h"><span class="st-n">03</span><h2 class="t">Cómo se hizo la recolección</h2>
+    <p class="lead">Esta parada reconstruye el trabajo de campo con dos fuentes: lo que describe el informe preliminar del equipo de campo y lo que registran las fechas de la base. El diseño metodológico y los cronogramas aprobados no se han recibido.</p></div>
+  <div class="two">
+    <div class="card"><h3>Lo que describe el informe preliminar</h3>
+      <ul class="dots">
+        <li>La encuesta fue un cuestionario virtual que cada encuestador diligenció en persona con el jefe de hogar.</li>
+        <li>Los hogares se ubicaron por referidos, técnica conocida como «bola de nieve»: cada hogar encuestado y las organizaciones de base señalaron otros hogares. No es una selección al azar.</li>
+        <li>El primer contacto se hizo con los enlaces poblacionales de las alcaldías y con líderes comunitarios.</li>
+        <li>El equipo tuvo ocho encuestadores, tres profesionales de apoyo y un coordinador, con inducción previa.</li>
+        <li>El consentimiento informado se aceptó dentro del mismo formulario.</li>
+        <li>La ruta prevista era de 16 semanas.</li>
+      </ul></div>
+    <div class="card dark"><h3>Lo que registra la base</h3>
+      <ul class="dots">
+        <li>La primera encuesta es del 29 de octubre de 2025 y la última del 28 de mayo de 2026: siete meses.</li>
+        <li>Hay encuestas en 120 días distintos. Los de mayor actividad fueron el 28 de mayo de 2026, con 52, y el 14 de noviembre de 2025, con 49.</li>
+        <li>Las encuestas figuran a nombre de 14 usuarios. Dos de ellos son administrativos y suman 62 registros.</li>
+        <li>El 90,4 % se hizo en zona urbana y el 9,6 % en zona rural (120 hogares).</li>
+        <li>No hay encuestas de enero de 2026 ni del municipio de Génova.</li>
+      </ul>
+      <p class="note">El informe preliminar habla de 16 semanas y ocho encuestadores; la base muestra un periodo más largo y más usuarios. Es posible que el informe describa solo una parte del proceso. La aclaración está pedida.</p></div>
+  </div>
+  <div class="sub"><h3>Tres fases, según la fecha de cada encuesta</h3>
+    <div class="ph" id="phases"></div>
+    <p class="note">Las fases no son etapas oficiales del proyecto: son una agrupación hecha en este análisis para ordenar las encuestas por fecha. La primera está separada de las demás por seis semanas sin encuestas. La segunda y la tercera son continuas y se dividen al terminar marzo, porque hasta ahí llegan casi todos los formularios originales que se recibieron. No deben confundirse con las seis etapas de trabajo que describe el informe preliminar.</p></div>
+  <div class="two sub">
+    <div class="card"><h3>Encuestas por mes</h3>
+      <div class="lg"><span><i class="f1"></i>Fase 1</span><span><i class="f2"></i>Fase 2</span><span><i class="f3"></i>Fase 3</span></div>
+      <div class="months" id="months"></div></div>
+    <div class="card"><h3>Encuestas por día de la semana</h3>
+      <div class="lg"><span><i class="ft"></i>Las tres fases juntas</span></div>
+      <div class="months w7" id="week"></div></div>
+  </div>
+  <div class="card cream sub"><h3>Lo que todavía no se sabe</h3>
+    <ul class="dots cols">
+      <li>En qué barrios, veredas o sectores se encuestó en cada fase. La base trae la dirección de cada hogar, pero no el sector como dato ordenado.</li>
+      <li>Quiénes fueron los encuestadores de cada fase y cómo se repartieron los municipios.</li>
+      <li>Con qué criterio se decidió a qué hogares llegar y cuál era la meta de encuestas.</li>
+      <li>Por qué no hubo encuestas en Génova ni en enero de 2026.</li>
+      <li>Con qué instrumento y en qué medio se registraron las encuestas de 2025, que no tienen formulario original ni fotografía.</li>
+    </ul></div>
+</section>
+
+<!-- 04 -->
+<section class="st" id="base">
+  <div class="st-h"><span class="st-n">04</span><h2 class="t">La base</h2>
+    <p class="lead">La base de cierre tiene un registro por jefe de hogar y ninguna cédula repetida. Es la misma cifra que declara el informe preliminar.</p></div>
+  <div class="facts">
+    <div class="fact inv"><b class="num">1.247</b><strong>hogares</strong><span>Un registro por jefe de hogar.</span></div>
+    <div class="fact"><b class="num">1.726</b><strong>integrantes</strong><span>Las demás personas de cada hogar.</span></div>
+    <div class="fact"><b class="num">2.973</b><strong>personas</strong><span>Jefes de hogar más integrantes.</span></div>
+    <div class="fact"><b class="num">11</b><strong>municipios</strong><span>Génova no tiene registros en ningún archivo.</span></div>
+  </div>
+  <div class="two sub">
+    <div class="card"><h3>Hogares por municipio y fase</h3>
+      <div class="lg"><span><i class="f1"></i>Fase 1</span><span><i class="f2"></i>Fase 2</span><span><i class="f3"></i>Fase 3</span></div>
+      <div id="munis"></div>
+      <p class="note">Armenia reúne el 63,3 % de los hogares encuestados, La Tebaida el 15,0 % y Montenegro el 9,6 %. Barcelona se registra como corregimiento de Calarcá, con 11 hogares.</p></div>
+    <div class="card"><h3>Qué respaldo tiene cada hogar</h3>
+      <p style="font-size:15.5px;margin-bottom:14px">Cada hogar de la base de cierre se buscó en los otros dos archivos del levantamiento. Según dónde aparece, queda en uno de tres niveles.</p>
+      <div id="support"></div>
+      <ul class="dots" style="margin-top:14px">
+        <li><b>A. Formulario original.</b> El hogar está en las respuestas tal como salieron de Google Forms. Esos archivos solo cubren del 16 de febrero al 6 de abril de 2026.</li>
+        <li><b>B. Base Access.</b> No está en esos formularios, pero sí en la base intermedia en Access, que llega hasta el 12 de mayo de 2026.</li>
+        <li><b>C. Solo consolidado.</b> Aparece únicamente en la base de cierre. Casi todos son encuestas de mayo de 2026.</li>
+      </ul>
+      <p class="note">Los niveles B y C no invalidan el registro. Indican que falta el archivo donde se capturó por primera vez.</p></div>
+  </div>
+</section>
+
+<!-- 05 -->
+<section class="st" id="cifras">
+  <div class="st-h"><span class="st-n">05</span><h2 class="t">Cómo leer las cifras</h2>
+    <p class="lead">Todos los porcentajes de este informe se calculan sobre los 1.247 hogares encuestados. Lo único que se añade es un aviso cuando el resultado cambia mucho según la fase en que se hizo la encuesta.</p></div>
+  <div class="read">
+    <div class="rc"><span class="rn">1</span><strong>El resultado es sobre todos los hogares</strong>
+      <p class="eq"><b>665</b> de <b>1.247</b> hogares se declaran víctimas del conflicto armado.</p><p class="res">53,3 %</p></div>
+    <div class="rc"><span class="rn">2</span><strong>Por fase, el mismo resultado no da igual</strong>
+      <div class="tri3"><div class="f1"><span>Fase 1</span><b>53,4 %</b><small>187 de 350</small></div><div class="f2"><span>Fase 2</span><b>65,3 %</b><small>254 de 389</small></div><div class="f3"><span>Fase 3</span><b>44,1 %</b><small>224 de 508</small></div></div>
+      <p class="sm">Cada fase llegó a hogares con un perfil distinto.</p></div>
+    <div class="rc dk"><span class="rn">3</span><strong>Por eso la cifra lleva un aviso</strong>
+      <p class="eq">El 53,3 % de los hogares encuestados se declara víctima del conflicto armado <b>(entre 44,1 % y 65,3 % según la fase)</b>.</p>
+      <p class="sm">El aviso se pone cuando la diferencia entre la fase más baja y la más alta pasa de 10 puntos. Si es menor, basta el total.</p></div>
+  </div>
+  <p class="note">Por qué importa: quien revise solo las encuestas de una fase puede llegar a otra cifra. Con las de la fase 2, por ejemplo, las víctimas serían el 65,3 %. La cifra de referencia es siempre la de la base completa.</p>
+
+  <div class="sub"><h3>Consulta cada indicador</h3>
+  <div class="ex">
+    <aside class="ex-d" id="exD" aria-live="polite"></aside>
+    <div>
+      <div class="key" aria-label="Cómo leer la gráfica">
+        <div><span class="ki"><i class="tk"></i></span>La raya negra es el resultado sobre los 1.247 hogares.</div>
+        <div><span class="ki"><i class="dot f1"></i><i class="dot f2"></i><i class="dot f3"></i></span>Cada círculo es el resultado en una fase.</div>
+        <div><span class="ki"><i class="band"></i></span>La franja gris une la fase más baja con la más alta. Mientras más larga, más cambia el resultado.</div>
+        <div><span class="ki"><b>21,2</b></span>El número de la derecha es esa diferencia, en puntos porcentuales.</div>
+      </div>
+      <div class="bar-ctl">
+        <div class="seg" role="group" aria-label="Filtrar indicadores" id="exF"></div>
+        <button class="tog" id="exS" aria-pressed="false">Ordenar por diferencia</button>
+      </div>
+      <div class="axis" aria-hidden="true"><span></span><span class="sc"><span style="left:0">0 %</span><span style="left:25%">25</span><span style="left:50%">50</span><span style="left:75%">75</span><span style="left:100%">100</span></span><span style="text-align:right">Diferencia</span></div>
+      <div id="exL"></div>
+      <p class="note" id="exN"></p>
+    </div>
+  </div></div>
+</section>
+
+<!-- 06 -->
+<section class="st" id="calidad">
+  <div class="st-h"><span class="st-n">06</span><h2 class="t">La calidad de los registros</h2>
+    <p class="lead">Las alertas son revisiones que se hicieron en este análisis. Comparan dos respuestas del mismo hogar y señalan cuando no concuerdan, o cuando un dato es imposible. No califican a las personas ni corrigen lo que respondieron.</p></div>
+  <div class="facts">
+    <div class="fact inv"><b class="num">973</b><strong>hogares sin ninguna alerta</strong><span>El 78,0 % de la base.</span></div>
+    <div class="fact"><b class="num">274</b><strong>hogares con al menos una</strong><span>Un hogar puede tener más de una alerta.</span></div>
+    <div class="fact"><b class="num">19</b><strong>pares de posibles duplicados</strong><span>Nombres iguales o parecidos, casi todos con la cédula a un dígito de diferencia. Ninguna cédula se repite.</span></div>
+    <div class="fact"><b class="num">50</b><strong>identificaciones por revisar</strong><span>35 de longitud atípica y 15 que no concuerdan con la edad.</span></div>
+  </div>
+  <div class="card sub"><h3>Las once alertas y qué compara cada una</h3>
+    <div class="scroll"><table class="tbl" id="alerts"><thead><tr><th>Alerta</th><th>Qué se comparó</th><th style="text-align:right">Hogares</th></tr></thead><tbody></tbody></table></div>
+    <p class="note">«Hecho victimizante» no es una calificación de este análisis. Es una pregunta del formulario con opciones fijas (desplazamiento forzado, desaparición forzada, homicidio y otros) que se marcó durante la encuesta. Ninguna alerta cambia la respuesta: el registro se conserva y queda señalado. Los resultados no dependen de estos casos; sin los posibles duplicados, ningún indicador cambia más de 0,6 puntos.</p></div>
+</section>
+
+<!-- 07 -->
+<section class="st" id="resultados">
+  <div class="st-h"><span class="st-n">07</span><h2 class="t">Los resultados</h2>
+    <p class="lead">Todos los porcentajes son proporciones de los hogares encuestados. Como la selección fue por referidos, describen a esos hogares y no se extienden a toda la población del departamento.</p></div>
+  <div class="tabs" role="tablist" aria-label="Dimensiones de los resultados" id="tabs"></div>
+  <div id="panel" role="tabpanel" tabindex="0"></div>
+  <div class="card sub"><h3>Las 2.973 personas encuestadas no son toda la población</h3>
+    <div class="uni" id="uni"></div>
+    <p class="note">Hay tres cifras oficiales y cada una mide algo distinto. Ninguna prueba que la encuesta sea representativa.</p></div>
+</section>
+
+<!-- 08 -->
+<section class="st" id="politica">
+  <div class="st-h"><span class="st-n">08</span><h2 class="t">Frente a la política pública</h2>
+    <p class="lead">La Ordenanza 018 de 2020 organiza la política en cuatro ejes. Para cada uno, el informe final propone una prioridad a partir de lo que muestra la base. Quedan sujetas a la concertación con la Comisión Consultiva Departamental.</p></div>
+  <div class="axes" id="axes"></div>
+  <div class="card sub"><h3>Diferencias con el informe preliminar del equipo de campo</h3>
+    <p style="font-size:15.5px;max-width:78ch;margin-bottom:16px">Al recalcular las cifras del informe preliminar con la base de cierre, la mayoría coincide: los 1.247 hogares, las 2.973 personas y resultados como los 723 hogares cuyos ingresos no cubren los gastos. Estos ocho puntos no coinciden o necesitan una precisión.</p>
+    <div class="scroll"><table class="tbl" id="fix"><thead><tr><th>Asunto</th><th>Lo que dice el informe preliminar</th><th>Lo que muestra la base o la norma</th></tr></thead><tbody></tbody></table></div>
+    <p class="note">El levantamiento de 1.247 hogares es el aporte central del trabajo de campo. Estas precisiones permiten sustentar el informe final.</p></div>
+</section>
+</div>
+</main>
+
+<footer><div class="wrap">
+  <span><b>Jorge Alberto Villegas Restrepo</b>, contratista</span>
+  <span>Secretaría de Familia · Gobernación del Quindío</span>
+  <span>Cifras calculadas sobre la base consolidada de cierre · Corte del 29 de noviembre de 2026</span>
+</div></footer>
+
+<script>
+(function(){
+"use strict";
+var $=function(s){return document.querySelector(s)};
+var esc=function(s){return String(s).replace(/[&<>"]/g,function(c){return({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[c]})};
+var miles=function(n){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,".")};
+var dec=function(x){return x.toFixed(1).replace(".",",")};
+var pct=function(x){return dec(x)+" %"};
+var BASE=[350,389,508],TOT=1247;
+
+/* Mosaico de la portada: los tres bloques de color son las tres fases; el resto son totales */
+var H="De los 1.247 hogares";
+var TILES={
+ c1:[["red","Fase 1 de encuestas","350","hogares, de octubre a diciembre de 2025"],["dark","La base","1.247","hogares encuestados"],["cream",H,"69,1<small>%</small>","usa plantas medicinales ancestrales"],["cream",H,"55,3<small>%</small>","paga arriendo"],["dark","Cobertura","11","municipios con encuestas"]],
+ c2:[["cream","La base","2.973","personas registradas"],["yellow","Fase 2 de encuestas","389","hogares, en febrero y marzo de 2026"],["dark",H,"79,8<small>%</small>","no sabe cómo participa su comunidad"],["cream",H,"58,0<small>%</small>","no cubre sus gastos con sus ingresos"],["cream",H,"28,8<small>%</small>","ha sido discriminado o excluido"]],
+ c3:[["cream",H,"88,5<small>%</small>","vive en estratos 1 y 2"],["dark",H,"53,3<small>%</small>","se declara víctima del conflicto armado"],["blue","Fase 3 de encuestas","508","hogares, en abril y mayo de 2026"],["cream",H,"90,4<small>%</small>","vive en zona urbana"],["dark","El trabajo de campo","120","días con encuestas registradas"]]
+};
+var grid=$("#grid");
+["c1","c2","c3"].forEach(function(k,i){
+  var col=document.createElement("div");col.className="col "+k+(i===1?" up":"");
+  var h=TILES[k].map(function(t){return '<div class="cell '+t[0]+'"><span class="tg">'+t[1]+'</span><div><div class="bn">'+t[2]+'</div><div class="cp">'+t[3]+'</div></div></div>'}).join("");
+  col.innerHTML=h+h;grid.appendChild(col);
+});
+
+/* 01 Obligaciones */
+var OB=[
+ ["Consolidar la versión final del informe","Hay un borrador de 17 capítulos. Falta su revisión y la aprobación de la Consultiva.","rev","Borrador"],
+ ["Analizar los resultados frente a la política pública y proponer el Plan de Acción 2027","El análisis es el capítulo 13 del borrador. El Plan de Acción existe como propuesta y falta ajustarlo a las cifras de este informe.","rev","Borrador"],
+ ["Depurar los datos y entregar las bases","Dos bases terminadas: una completa para la Secretaría y otra sin datos de identificación.","ok","Lista"],
+ ["Hacer el análisis descriptivo","Libro de análisis terminado, con tablas, cruces y gráficas por tema.","ok","Lista"],
+ ["Integrar el componente cualitativo, con aprobación de la Consultiva","Capítulos 10 y 11 del borrador, hechos con las respuestas abiertas de la encuesta. Falta validarlos con la Consultiva (capítulo 17).","pend","Por validar"],
+ ["Entregar y socializar el informe final","Depende de la sesión con la Comisión Consultiva Departamental.","pend","Pendiente"]];
+$("#oblig tbody").innerHTML=OB.map(function(o,i){return "<tr><td>"+(i+1)+"</td><td>"+o[0]+'</td><td style="font-weight:400">'+o[1]+'</td><td><span class="chip '+o[2]+'">'+o[3]+"</span></td></tr>"}).join("");
+
+/* 02 Insumos */
+var RC=[
+ ["Base consolidada de cierre","Excel «Datos recolectados al cierre»: 1.247 jefes de hogar y 1.726 integrantes.","Es la base que se depuró y se analizó."],
+ ["Formularios originales","Excel «Encuesta de caracterización»: las respuestas tal como salieron de Google Forms. 953 filas de 426 hogares distintos, del 16 de febrero al 6 de abril de 2026.","Comprobar qué hogares conservan su formulario original."],
+ ["Base intermedia en Access","Archivo «Encuesta demográfica 1»: 1.030 jefes de hogar y 1.531 integrantes, con último registro del 12 de mayo de 2026.","Comprobar qué hogares pasaron por esta base antes de llegar al consolidado."],
+ ["Archivo censal","Excel «Censo negritudes»: 997 registros con municipio, edad y género.","Contraste."],
+ ["Núcleo familiar, corte parcial","Excel con 568 integrantes.","Contraste."],
+ ["Informe preliminar","PDF «Informe final 1», elaborado por el equipo de campo, con su metodología y sus resultados.","Punto de partida. Sus cifras se recalcularon con la base."],
+ ["Gráficas del informe preliminar","PDF «Gráfica final».","Comparar cada gráfica con la base."],
+ ["Ordenanza 018 de 2020","Política pública 2020-2030, con cuatro ejes.","Marco del análisis."],
+ ["Carpeta de evidencias de mayo","Soportes de campo recibidos el 19 de noviembre.","Reconstruir el trabajo de campo."]];
+$("#recibido tbody").innerHTML=RC.map(function(r){return "<tr><td>"+r[0]+"</td><td>"+r[1]+"</td><td>"+r[2]+"</td></tr>"}).join("");
+
+/* 03 Recolección */
+var PH=[["f1","Fase 1","Del 29 de octubre al 19 de diciembre de 2025",350,24,37,8,7,0],["f2","Fase 2","Del 3 de febrero al 31 de marzo de 2026",389,387,39,5,9,379],["f3","Fase 3","Del 1 de abril al 28 de mayo de 2026",508,9,44,11,10,202]];
+$("#phases").innerHTML=PH.map(function(p){var n=p[3];
+  return '<div class="phc '+p[0]+'"><span class="k">'+p[1]+'</span><div class="d">'+p[2]+'</div><b class="num">'+n+'</b><div class="d">hogares encuestados</div>'+
+  "<dl><dt>Días con encuestas</dt><dd>"+p[5]+"</dd><dt>Municipios</dt><dd>"+p[6]+"</dd><dt>Usuarios que registraron</dt><dd>"+p[7]+"</dd><dt>Con fotografía de evidencia</dt><dd>"+p[8]+" ("+pct(p[8]/n*100)+")</dd><dt>Con formulario original recibido</dt><dd>"+p[4]+" ("+pct(p[4]/n*100)+")</dd></dl></div>"}).join("");
+var MO=[["oct",29,1],["nov",222,1],["dic",99,1],["ene",0,0],["feb",133,2],["mar",256,2],["abr",224,3],["may",284,3]];
+$("#months").innerHTML=MO.map(function(m){return '<div><b class="num">'+m[1]+'</b><i class="'+(m[2]?"f"+m[2]:"")+'" style="height:'+(m[1]/284*120)+"px"+(m[2]?"":";box-shadow:none")+'"></i><span>'+m[0]+"</span></div>"}).join("");
+var WK=[["lun",179],["mar",205],["mié",270],["jue",209],["vie",266],["sáb",93],["dom",25]];
+$("#week").innerHTML=WK.map(function(m){return '<div><b class="num">'+m[1]+'</b><i class="ft" style="height:'+(m[1]/270*120)+'px"></i><span>'+m[0]+"</span></div>"}).join("");
+
+/* 04 Base */
+var MU=[["Armenia",158,295,336],["La Tebaida",101,14,72],["Montenegro",48,45,27],["Calarcá",13,31,5],["Circasia",26,0,16],["Córdoba",1,0,19],["Quimbaya",1,0,18],["Salento",0,4,5],["Pijao",2,0,4],["Buenavista",0,0,5],["Filandia",0,0,1],["Génova",0,0,0]];
+$("#munis").innerHTML=MU.map(function(m){var t=m[1]+m[2]+m[3];
+  return '<div class="hb'+(t?"":" zero")+'"><span>'+m[0]+'</span><span class="tr" role="img" aria-label="'+m[0]+": "+m[1]+" en fase 1, "+m[2]+" en fase 2, "+m[3]+' en fase 3">'+[1,2,3].map(function(j){return '<i class="f'+j+'" style="width:'+(m[j]/789*100)+'%"></i>'}).join("")+'</span><span class="v num">'+t+"</span></div>"}).join("");
+var SU=[["A. Formulario original",420,"sa"],["B. Base Access",604,"sb"],["C. Solo consolidado",223,"sc"]];
+$("#support").innerHTML=SU.map(function(s){return '<div class="bl sup"><span>'+s[0]+'</span><span class="tr"><i class="'+s[2]+'" style="width:'+(s[1]/TOT*100)+'%;box-shadow:inset 0 0 0 1.5px var(--ink)"></i></span><span class="v num">'+s[1]+" · "+pct(s[1]/TOT*100)+"</span></div>"}).join("");
+
+/* 05 Explorador de indicadores */
+var IND=[
+ ["Vivienda","Vive en zona urbana","vive en zona urbana",[321,375,431]],
+ ["Vivienda","Vive en estratos 1 y 2","vive en estratos 1 y 2",[342,363,399]],
+ ["Vivienda","Paga arriendo","vive en vivienda arrendada",[191,206,293]],
+ ["Vivienda","Tiene internet en la vivienda","tiene internet en la vivienda",[202,218,333]],
+ ["Trayectoria","Procede del Chocó o del Valle del Cauca","procede del Chocó o del Valle del Cauca",[222,259,299]],
+ ["Trayectoria","Llegó por desplazamiento forzado","llegó al Quindío por desplazamiento forzado",[177,239,200]],
+ ["Trayectoria","Se declara víctima del conflicto armado","se declara víctima del conflicto armado",[187,254,224]],
+ ["Hogar","Hogar de una sola persona","es de una sola persona",[67,122,153]],
+ ["Hogar","Algún miembro con discapacidad","tiene algún miembro con discapacidad",[55,42,53]],
+ ["Hogar","Sin programas del Gobierno nacional","no está en ningún programa del Gobierno nacional",[301,323,442]],
+ ["Economía","Ningún miembro con empleo formal","no tiene ningún miembro con empleo formal",[74,110,126]],
+ ["Economía","Al menos un miembro desempleado","tiene al menos un miembro desempleado",[223,228,235]],
+ ["Economía","Solo una mujer aporta al sustento","se sostiene solo con el aporte de una mujer",[124,148,194]],
+ ["Economía","Gasta menos de un salario mínimo","gasta menos de un salario mínimo al mes",[144,121,157]],
+ ["Economía","Sus ingresos no cubren los gastos","declara que sus ingresos no cubren los gastos",[194,210,319]],
+ ["Economía","Tiene negocio propio","tiene un negocio propio",[65,44,85]],
+ ["Identidad","Ha sido discriminado o excluido","ha sido discriminado o excluido por su pertenencia",[97,105,157]],
+ ["Identidad","Usa plantas medicinales ancestrales","usa plantas medicinales ancestrales",[230,281,351]],
+ ["Participación","No sabe cómo participa su comunidad","no sabe cómo participa su comunidad",[263,342,390]],
+ ["Participación","Conoce una ley que ampare sus derechos","conoce alguna ley que ampare sus derechos",[70,40,84]],
+ ["Participación","Ha usado algún mecanismo de participación","ha usado algún mecanismo de participación ciudadana",[69,51,76]]
+].map(function(a,i){var c=a[3],p=c.map(function(v,j){return v/BASE[j]*100}),n=c[0]+c[1]+c[2],t=n/TOT*100,mn=Math.min.apply(0,p),mx=Math.max.apply(0,p);
+  return {i:i,g:a[0],n:a[1],pred:a[2],c:c,tot:n,p:p,t:t,mn:mn,mx:mx,r:mx-mn,hi:mx-mn>10}});
+var nHi=IND.filter(function(d){return d.hi}).length;
+var exState={f:"all",sort:false,sel:6};
+var FILT=[["all","Todos ("+IND.length+")"],["hi","Cambian más de 10 puntos ("+nHi+")"],["lo","Casi no cambian ("+(IND.length-nHi)+")"]];
+function cite(d){return "El "+pct(d.t)+" de los hogares encuestados "+d.pred+(d.hi?" (entre "+pct(d.mn)+" y "+pct(d.mx)+" según la fase de recolección)":"")+"."}
+function drawDetail(){var d=IND[exState.sel];
+  $("#exD").innerHTML='<span class="k">'+d.g+"</span><h4>"+esc(d.n)+'</h4><div class="big num">'+dec(d.t)+"<small>%</small></div>"+
+   '<p class="cnt"><b class="num">'+miles(d.tot)+"</b> de 1.247 hogares</p>"+
+   '<div class="tri">'+d.p.map(function(v,j){return '<div class="f'+(j+1)+'"><span>Fase '+(j+1)+'</span><b class="num">'+dec(v)+'</b><small class="num">'+d.c[j]+" de "+BASE[j]+"</small></div>"}).join("")+"</div>"+
+   '<p class="rule">'+(d.hi?"Entre la fase más baja y la más alta hay "+dec(d.r)+" puntos. Pasa de 10: la cifra se escribe con el aviso.":"Entre la fase más baja y la más alta hay "+dec(d.r)+" puntos. No pasa de 10: basta el total.")+"</p>"+
+   '<p class="k" style="margin-top:16px">Cómo escribirlo</p><p class="cite" id="citeTxt">'+esc(cite(d))+'</p><button class="copy" id="copyBtn" type="button">Copiar la frase</button>';
+  $("#copyBtn").addEventListener("click",function(){var b=this,txt=cite(d).replace(/ /g," ");
+    var done=function(ok){b.textContent=ok?"Frase copiada":"Selecciona el texto para copiarlo";setTimeout(function(){b.textContent="Copiar la frase"},2200)};
+    try{navigator.clipboard.writeText(txt).then(function(){done(true)},function(){done(false)})}catch(e){done(false)}});
+}
+function drawList(){
+  var rows=IND.filter(function(d){return exState.f==="all"||(exState.f==="hi")===d.hi});
+  if(exState.sort)rows=rows.slice().sort(function(a,b){return b.r-a.r});
+  $("#exL").innerHTML=rows.map(function(d){
+    return '<button type="button" class="ind" data-i="'+d.i+'" aria-pressed="'+(d.i===exState.sel)+'"><span class="nm"><small>'+d.g+"</small>"+esc(d.n)+'</span>'+
+     '<span class="trk" role="img" aria-label="Total '+dec(d.t)+" por ciento. Fase 1 "+dec(d.p[0])+", fase 2 "+dec(d.p[1])+", fase 3 "+dec(d.p[2])+'"><i class="band" style="left:'+d.mn+"%;width:"+(d.mx-d.mn)+'%"></i><i class="tk" style="left:'+d.t+'%"></i>'+d.p.map(function(v,j){return '<i class="dot f'+(j+1)+'" style="left:'+v+'%"></i>'}).join("")+"</span>"+
+     '<span class="rg'+(d.hi?" hi":"")+'"><b class="num">'+dec(d.r)+"</b><small>puntos</small></span></button>"}).join("");
+  $("#exF").innerHTML=FILT.map(function(f){return '<button type="button" data-f="'+f[0]+'" aria-pressed="'+(exState.f===f[0])+'">'+f[1]+"</button>"}).join("");
+  $("#exS").setAttribute("aria-pressed",exState.sort);
+}
+$("#exN").textContent="De los "+IND.length+" indicadores, "+nHi+" cambian más de 10 puntos entre fases. La diferencia no se explica por el municipio: dentro de Armenia las víctimas son el 53,2 %, el 69,2 % y el 48,5 % en cada fase. Elige un indicador para ver su detalle.";
+$("#exL").addEventListener("click",function(e){var b=e.target.closest(".ind");if(!b)return;exState.sel=+b.dataset.i;drawList();drawDetail();var n=$('#exL .ind[data-i="'+exState.sel+'"]');if(n)n.focus({preventScroll:true})});
+$("#exF").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;exState.f=b.dataset.f;drawList()});
+$("#exS").addEventListener("click",function(){exState.sort=!exState.sort;drawList()});
+drawList();drawDetail();
+
+/* 06 Alertas */
+var AL=[
+ ["Hogar sin integrantes registrados","La estructura familiar dice que la persona no vive sola, pero el formulario de integrantes no trae a nadie más.",171],
+ ["Registrado por un usuario administrativo","La encuesta figura a nombre de «Ingeniero» o «Coordinador», no de un encuestador.",62],
+ ["Dice que no ha sido discriminado, pero describe un caso","A «¿ha sido discriminado?» responde que no. En la pregunta siguiente escribe un hecho, por ejemplo «bullying en el colegio» o «referencias despectivas».",18],
+ ["Dice que no es víctima, pero marca un hecho victimizante","A «¿es víctima del conflicto armado?» responde que no. En la lista de hechos del mismo formulario marca uno: siete marcan desplazamiento forzado y siete, «otros».",14],
+ ["Nombre repetido con otra cédula","Dos registros con el mismo nombre del jefe de hogar y cédulas distintas.",14],
+ ["Número negativo de empleados o desempleados","El número de miembros con empleo o sin él es menor que cero.",12],
+ ["Grupo de edad alterado por Excel","El grupo de edad traía un valor que Excel generó al arrastrar la celda. Se corrigió a «27 a 59» y quedó señalado.",12],
+ ["Vive solo, pero tiene integrantes","La estructura familiar dice que es un hogar de una persona, pero hay integrantes registrados.",11],
+ ["Dice que es víctima, sin hecho victimizante","Responde que sí es víctima y no marca ningún hecho.",5],
+ ["Sin negocio, pero indica el tipo","Responde que no tiene negocio y, aun así, dice si es formal o informal.",5],
+ ["Estrato imposible","El estrato registrado es 0 o -1.",2]];
+$("#alerts tbody").innerHTML=AL.map(function(a){return "<tr><td>"+a[0]+'</td><td style="max-width:60ch">'+a[1]+'</td><td class="num" style="text-align:right;font-weight:700">'+a[2]+"</td></tr>"}).join("");
+
+/* 07 Resultados por dimensión */
+var TB=[
+ {id:"quienes",t:"Quiénes son",s:[["90,4","vive en zona urbana","Entre 84,8 % y 96,4 % según la fase."],["27,4","es un hogar de una sola persona","Entre 19,1 % y 31,4 % según la fase."],["53,3","de los integrantes tiene menos de 18 años","920 de los 1.726 integrantes registrados."],["78,4","de los integrantes está en el régimen subsidiado","1.354 de 1.726 integrantes."]],
+  b:[["Estructura familiar","% de los hogares",[["Nuclear",35.1],["Unipersonal",27.4],["Monoparental",24.5],["Extensa",7.6],["Otras",5.4]]],["Autorreconocimiento del jefe de hogar","% de los hogares",[["Afrocolombiano",59.0],["Negro",40.7],["Raizal",0.2]]]],
+  n:"La base no registra el sexo ni la edad exacta del jefe de hogar. El 69,3 % de los jefes tiene entre 27 y 59 años."},
+ {id:"vivienda",t:"Vivienda",s:[["88,5","vive en estratos 1 y 2","Entre 78,5 % y 97,7 % según la fase."],["55,3","paga arriendo","Solo el 27,6 % tiene vivienda propia."],["39,6","no tiene internet en la vivienda","El 60,4 % sí tiene."],["97,8","tiene energía eléctrica","El acueducto llega al 94,9 %: la cobertura no es universal."]],
+  b:[["Tenencia de la vivienda","% de los hogares",[["Arrendada",55.3],["Propia",27.6],["Familiar",11.4],["Otra",5.7]]],["Servicios en la vivienda","% de los hogares",[["Energía eléctrica",97.8],["Acueducto",94.9],["Alcantarillado",93.1],["Celular",84.1],["Gas natural",71.9],["Internet",60.4]]]],
+  n:"El 90,4 % de los hogares encuestados está en zona urbana y el 88,2 % vive en casa."},
+ {id:"trayectoria",t:"Trayectoria y conflicto",s:[["62,6","procede del Chocó o del Valle del Cauca","Chocó 35,6 % y Valle del Cauca 26,9 %."],["49,4","llegó por desplazamiento forzado","Entre 39,4 % y 61,4 % según la fase."],["53,3","se declara víctima del conflicto armado","665 hogares. Entre 44,1 % y 65,3 % según la fase."],["87,8","de los hogares víctimas declara desplazamiento forzado","584 de 665 hogares."]],
+  b:[["Departamento de procedencia","% de los hogares",[["Chocó",35.6],["Valle del Cauca",26.9],["Quindío",15.6],["Nariño",6.0],["Cauca",4.6],["Otros",11.3]]],["Motivo del traslado al Quindío","% de los hogares",[["Desplazamiento forzado",49.4],["Desplazamiento voluntario",28.8],["Otro motivo",12.7],["Originario de la región",9.5],["Salud o riesgo de desastre",0.6]]]],
+  n:"Entre los hogares víctimas, el 62,9 % paga arriendo, frente al 55,3 % en el total."},
+ {id:"economia",t:"Economía",s:[["58,0","declara que sus ingresos no cubren los gastos","723 hogares."],["55,0","tiene al menos un miembro desempleado","Entre 46,3 % y 63,7 % según la fase."],["24,9","no tiene ningún miembro con empleo formal","310 hogares."],["37,4","se sostiene solo con el aporte de una mujer","466 hogares."]],
+  b:[["Gasto mensual del hogar","% de los hogares",[["Menos de 1 salario mínimo",33.8],["Entre 1 y 2 salarios mínimos",63.4],["3 o más salarios mínimos",2.8]]],["Sector en que trabaja para el sustento","% de los hogares, respuesta múltiple",[["Otro, sin describir",41.9],["Rebusque",18.0],["Independiente",15.0],["Construcción",10.2],["Comercio",7.8]]]],
+  n:"194 hogares tienen negocio. De los 182 que indican el tipo, 114 son informales."},
+ {id:"saberes",t:"Saberes e identidad",s:[["69,1","usa plantas medicinales ancestrales","862 hogares."],["28,8","ha sido discriminado o excluido","359 hogares. Casi no cambia entre fases: de 27,0 % a 30,9 %."],["85,5","no está en ningún programa del Gobierno nacional","1.066 hogares."],["12,0","tiene algún miembro con discapacidad","150 hogares."]],
+  b:[["Forma del hecho discriminatorio","% de las 360 descripciones, clasificación preliminar",[["Insultos y palabras ofensivas",24.4],["Trato despectivo",23.9],["Rechazo o exclusión",22.5],["Burlas y matoneo",5.3]]],["Programas del Gobierno nacional","% de los hogares",[["Familias en Acción",5.7],["Colombia Mayor",5.2],["Compensación del IVA",2.3],["Ingreso Solidario",1.4],["Jóvenes en Acción",1.0]]]],
+  n:"La discriminación ocurre sobre todo en el trabajo, el colegio y la calle. Las respuestas abiertas tienen una clasificación preliminar, que falta revisar a mano."},
+ {id:"participacion",t:"Participación",s:[["79,8","no sabe cómo participa su comunidad","Entre 75,1 % y 87,9 % según la fase."],["15,6","conoce una ley que ampare sus derechos","171 hogares mencionan la Ley 70 de 1993."],["83,2","no ha recibido ninguna capacitación","En liderazgo, participación o derechos humanos."],["84,3","no ha usado ningún mecanismo de participación","1.051 hogares."]],
+  b:[["Cómo participa la comunidad de su sector","% de los hogares",[["No sabe",79.8],["Consejo comunitario",10.0],["Organizaciones de base",6.0],["Fundación",2.2],["Corporación",1.8]]],["Mecanismos de participación usados","% de los hogares",[["Derecho de petición",12.0],["Acción de tutela",9.4]]]],
+  n:"Las organizaciones propias de la comunidad casi no se nombran entre las instituciones con presencia en el territorio."}];
+var tabSel=0;
+function drawTabs(){
+  $("#tabs").innerHTML=TB.map(function(t,i){return '<button type="button" role="tab" id="tab-'+t.id+'" aria-selected="'+(i===tabSel)+'" tabindex="'+(i===tabSel?0:-1)+'" data-i="'+i+'">'+t.t+"</button>"}).join("");
+  var t=TB[tabSel];$("#panel").setAttribute("aria-labelledby","tab-"+t.id);
+  $("#panel").innerHTML='<div class="facts">'+t.s.map(function(s,i){return '<div class="fact'+(i===0?" inv":"")+'"><b class="num">'+s[0]+"<small>%</small></b><strong>"+s[1]+"</strong><span>"+s[2]+"</span></div>"}).join("")+"</div>"+
+   '<div class="two sub">'+t.b.map(function(b){return '<div class="card"><h3>'+b[0]+'</h3><p class="note" style="margin:-8px 0 12px">'+b[1]+"</p>"+b[2].map(function(r){return '<div class="bl"><span>'+r[0]+'</span><span class="tr"><i style="width:'+r[1]+'%"></i></span><span class="v num">'+pct(r[1])+"</span></div>"}).join("")+"</div>"}).join("")+"</div>"+
+   '<p class="note">'+t.n+"</p>";
+}
+$("#tabs").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;tabSel=+b.dataset.i;drawTabs();$("#tabs button[aria-selected=true]").focus({preventScroll:true})});
+$("#tabs").addEventListener("keydown",function(e){if(e.key!=="ArrowRight"&&e.key!=="ArrowLeft")return;e.preventDefault();tabSel=(tabSel+(e.key==="ArrowRight"?1:TB.length-1))%TB.length;drawTabs();$("#tabs button[aria-selected=true]").focus()});
+drawTabs();
+var UN=[[2973,"Personas encuestadas","Jefes de hogar e integrantes registrados en la base.",1],[6060,"Personas censadas, 2018","Censo Nacional de Población y Vivienda, registro directo.",0],[6903,"Proyección para 2027","DANE, proyecciones 2018-2035. Es una serie distinta de la estimación ajustada.",0],[11598,"Estimación ajustada, 2018","DANE, corregida por omisión censal. Es la que reconoce la Consultiva.",0]];
+$("#uni").innerHTML=UN.map(function(u){return '<div class="u"><b class="num">'+miles(u[0])+'</b><div class="tr" role="img" aria-label="'+miles(u[0])+' personas"><i class="'+(u[3]?"me":"")+'" style="width:'+(u[0]/11598*100)+'%"></i></div><p><strong style="color:var(--ink)">'+u[1]+".</strong> "+u[2]+"</p></div>"}).join("");
+
+/* 08 Política y diferencias con el informe preliminar */
+var AX=[["1. Social","El 69,1 % usa plantas medicinales ancestrales y el 85,5 % no está en programas del Gobierno nacional.","Documentar los saberes y abrir una ruta de remisión a salud, educación y protección social."],["2. Económico","El 58,0 % no cubre sus gastos y el 24,9 % no tiene ningún miembro con empleo formal.","Formación para el trabajo y asistencia técnica a los negocios identificados."],["3. Territorial","El 88,5 % vive en estratos 1 y 2, el 55,3 % paga arriendo y el 39,6 % no tiene internet.","Orientación hacia la oferta de vivienda y gestión de conectividad."],["4. Institucional","El 79,8 % no sabe cómo participa su comunidad y el 28,8 % reporta discriminación.","Formación en derechos y una ruta de atención para los casos de discriminación."]];
+$("#axes").innerHTML=AX.map(function(a){return '<div class="ax"><span class="n">'+a[0]+'</span><div><span class="k">Hallazgo</span><p>'+a[1]+'</p></div><div class="pr"><span class="k">Prioridad propuesta</span><p><b>'+a[2]+"</b></p></div></div>"}).join("");
+var FX=[
+ ["Número de la ordenanza","Ordenanza 011.","La política se adoptó con la Ordenanza 018 de 2020."],
+ ["Ejes de la política","Seis ejes.","La ordenanza tiene cuatro ejes."],
+ ["Municipios cubiertos","Los 12 municipios.","11 municipios. Génova no tiene registros."],
+ ["Alcance de los resultados","Representatividad alta.","Los hogares se ubicaron por referidos: los resultados describen a los hogares encuestados."],
+ ["Otros hechos victimizantes","588 hogares.","15 hogares. Los otros 573 son hogares que no se declaran víctimas."],
+ ["Mujeres cabeza de hogar","37,37 %.","La pregunta mide quién aporta al sustento: en el 37,4 % de los hogares solo aporta una mujer."],
+ ["Energía y acueducto","Cobertura universal.","97,8 % con energía y 94,9 % con acueducto."],
+ ["Tipos de discriminación","Cuatro tipos, con cifras.","La base no trae esa clasificación; no se puede reproducir."]];
+$("#fix tbody").innerHTML=FX.map(function(f){return "<tr><td>"+f[0]+'</td><td style="color:var(--muted)">'+f[1]+"</td><td>"+f[2]+"</td></tr>"}).join("");
+
+/* Cabecera: menú, estado al desplazar y parada activa */
+var hdr=$("#hdr"),mb=$("#menuBtn");
+function closeMenu(){hdr.removeAttribute("data-open");mb.setAttribute("aria-expanded","false")}
+mb.addEventListener("click",function(e){e.stopPropagation();var o=hdr.hasAttribute("data-open");if(o)closeMenu();else{hdr.setAttribute("data-open","");mb.setAttribute("aria-expanded","true");var a=$("#nav a");if(a)a.focus()}});
+document.addEventListener("keydown",function(e){if(e.key==="Escape")closeMenu()});
+document.addEventListener("click",function(e){if(!hdr.contains(e.target)||e.target.closest("#nav a"))closeMenu()});
+var links=[].slice.call(document.querySelectorAll("#nav a")),secs=[].slice.call(document.querySelectorAll(".st"));
+function onScroll(){
+  document.documentElement.classList.toggle("scrolled",window.scrollY>60);
+  var y=window.scrollY+140,cur="";secs.forEach(function(s){if(s.offsetTop<=y)cur="#"+s.id});
+  links.forEach(function(a){if(a.getAttribute("href")===cur)a.setAttribute("aria-current","true");else a.removeAttribute("aria-current")});
+}
+window.addEventListener("scroll",onScroll,{passive:true});onScroll();
+})();
+</script>
+</body>
+</html>
