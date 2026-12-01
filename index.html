@@ -430,7 +430,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-bet
       <li>Registrar a Barcelona como corregimiento de Calarcá, en una columna aparte.</li>
       <li>Abrir las preguntas de respuesta múltiple en variables separadas.</li>
       <li>Unir cada integrante con su hogar y asignar identificadores anónimos.</li>
-      <li>Buscar cada hogar en los formularios originales y en la base Access, para saber qué respaldo tiene.</li>
+      <li>Buscar cada hogar en los formularios originales y en la base intermedia, para saber qué respaldo tiene.</li>
       <li>Señalar cada inconsistencia en su fila, sin corregirla por suposición.</li>
     </ol></div>
 </section>
@@ -501,8 +501,8 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-bet
       <div id="support"></div>
       <ul class="dots" style="margin-top:14px">
         <li><b>A. Formulario original.</b> El hogar está en las respuestas tal como salieron de Google Forms. Esos archivos solo cubren del 16 de febrero al 6 de abril de 2026.</li>
-        <li><b>B. Base Access.</b> No está en esos formularios, pero sí en la base intermedia en Access, que llega hasta el 12 de mayo de 2026.</li>
-        <li><b>C. Solo consolidado.</b> Aparece únicamente en la base de cierre. Casi todos son encuestas de mayo de 2026.</li>
+        <li><b>B. Base intermedia.</b> No está en esos formularios, pero sí en la base intermedia en Access, que llega hasta el 12 de mayo de 2026.</li>
+        <li><b>C. Solo base consolidada.</b> Aparece únicamente en la base de cierre. Casi todos son encuestas de mayo de 2026.</li>
       </ul>
       <p class="note">Los niveles B y C no invalidan el registro. Indican que falta el archivo donde se capturó por primera vez.</p></div>
   </div>
@@ -569,7 +569,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-bet
   <div id="panel" role="tabpanel" tabindex="0"></div>
   <div class="card sub"><h3>Las 2.973 personas encuestadas no son toda la población</h3>
     <div class="uni" id="uni"></div>
-    <p class="note">Hay tres cifras oficiales y cada una mide algo distinto. Ninguna prueba que la encuesta sea representativa.</p></div>
+    <p class="note">Hay tres cifras de referencia y cada una mide algo distinto. Ninguna prueba que la encuesta sea representativa.</p></div>
 </section>
 
 <!-- 08 -->
@@ -617,11 +617,11 @@ var grid=$("#grid");
 
 /* 01 Obligaciones */
 var OB=[
- ["Consolidar la versión final del informe","Hay un borrador de 17 capítulos. Falta su revisión y la aprobación de la Consultiva.","rev","Borrador"],
- ["Analizar los resultados frente a la política pública y proponer el Plan de Acción 2027","El análisis es el capítulo 13 del borrador. El Plan de Acción existe como propuesta y falta ajustarlo a las cifras de este informe.","rev","Borrador"],
+ ["Consolidar la versión final del informe","Hay una versión para revisión, de 17 capítulos. Faltan la revisión de la supervisión y la aprobación de la Comisión Consultiva Departamental.","rev","En revisión"],
+ ["Analizar los resultados frente a la política pública y proponer el Plan de Acción 2027","El análisis es el capítulo 13 del informe. El Plan de Acción 2027 es una propuesta que ya usa las cifras de este informe; falta su revisión institucional y su concertación.","rev","En revisión"],
  ["Depurar los datos y entregar las bases","Dos bases terminadas: una completa para la Secretaría y otra sin datos de identificación.","ok","Lista"],
  ["Hacer el análisis descriptivo","Libro de análisis terminado, con tablas, cruces y gráficas por tema.","ok","Lista"],
- ["Integrar el componente cualitativo, con aprobación de la Consultiva","Capítulos 10 y 11 del borrador, hechos con las respuestas abiertas de la encuesta. Falta validarlos con la Consultiva (capítulo 17).","pend","Por validar"],
+ ["Integrar el componente cualitativo, con aprobación de la Comisión Consultiva","Capítulos 10 y 11 del informe, hechos con las respuestas abiertas de la encuesta. Falta validarlos con la Comisión Consultiva Departamental (capítulo 17).","pend","Por validar"],
  ["Entregar y socializar el informe final","Depende de la sesión con la Comisión Consultiva Departamental.","pend","Pendiente"]];
 $("#oblig tbody").innerHTML=OB.map(function(o,i){return "<tr><td>"+(i+1)+"</td><td>"+o[0]+'</td><td style="font-weight:400">'+o[1]+'</td><td><span class="chip '+o[2]+'">'+o[3]+"</span></td></tr>"}).join("");
 
@@ -629,7 +629,7 @@ $("#oblig tbody").innerHTML=OB.map(function(o,i){return "<tr><td>"+(i+1)+"</td><
 var RC=[
  ["Base consolidada de cierre","Excel «Datos recolectados al cierre»: 1.247 jefes de hogar y 1.726 integrantes.","Es la base que se depuró y se analizó."],
  ["Formularios originales","Excel «Encuesta de caracterización»: las respuestas tal como salieron de Google Forms. 953 filas de 426 hogares distintos, del 16 de febrero al 6 de abril de 2026.","Comprobar qué hogares conservan su formulario original."],
- ["Base intermedia en Access","Archivo «Encuesta demográfica 1»: 1.030 jefes de hogar y 1.531 integrantes, con último registro del 12 de mayo de 2026.","Comprobar qué hogares pasaron por esta base antes de llegar al consolidado."],
+ ["Base intermedia en Access","Archivo «Encuesta demográfica 1»: 1.030 jefes de hogar y 1.531 integrantes, con último registro del 12 de mayo de 2026.","Comprobar qué hogares pasaron por esta base antes de llegar a la base consolidada."],
  ["Archivo censal","Excel «Censo negritudes»: 997 registros con municipio, edad y género.","Contraste."],
  ["Núcleo familiar, corte parcial","Excel con 568 integrantes.","Contraste."],
  ["Informe preliminar","PDF «Informe final 1», elaborado por el equipo de campo, con su metodología y sus resultados.","Punto de partida. Sus cifras se recalcularon con la base."],
@@ -652,7 +652,7 @@ $("#week").innerHTML=WK.map(function(m){return '<div><b class="num">'+m[1]+'</b>
 var MU=[["Armenia",158,295,336],["La Tebaida",101,14,72],["Montenegro",48,45,27],["Calarcá",13,31,5],["Circasia",26,0,16],["Córdoba",1,0,19],["Quimbaya",1,0,18],["Salento",0,4,5],["Pijao",2,0,4],["Buenavista",0,0,5],["Filandia",0,0,1],["Génova",0,0,0]];
 $("#munis").innerHTML=MU.map(function(m){var t=m[1]+m[2]+m[3];
   return '<div class="hb'+(t?"":" zero")+'"><span>'+m[0]+'</span><span class="tr" role="img" aria-label="'+m[0]+": "+m[1]+" en fase 1, "+m[2]+" en fase 2, "+m[3]+' en fase 3">'+[1,2,3].map(function(j){return '<i class="f'+j+'" style="width:'+(m[j]/789*100)+'%"></i>'}).join("")+'</span><span class="v num">'+t+"</span></div>"}).join("");
-var SU=[["A. Formulario original",420,"sa"],["B. Base Access",604,"sb"],["C. Solo consolidado",223,"sc"]];
+var SU=[["A. Formulario original",420,"sa"],["B. Base intermedia",604,"sb"],["C. Solo base consolidada",223,"sc"]];
 $("#support").innerHTML=SU.map(function(s){return '<div class="bl sup"><span>'+s[0]+'</span><span class="tr"><i class="'+s[2]+'" style="width:'+(s[1]/TOT*100)+'%;box-shadow:inset 0 0 0 1.5px var(--ink)"></i></span><span class="v num">'+s[1]+" · "+pct(s[1]/TOT*100)+"</span></div>"}).join("");
 
 /* 05 Explorador de indicadores */
@@ -756,7 +756,7 @@ function drawTabs(){
 $("#tabs").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;tabSel=+b.dataset.i;drawTabs();$("#tabs button[aria-selected=true]").focus({preventScroll:true})});
 $("#tabs").addEventListener("keydown",function(e){if(e.key!=="ArrowRight"&&e.key!=="ArrowLeft")return;e.preventDefault();tabSel=(tabSel+(e.key==="ArrowRight"?1:TB.length-1))%TB.length;drawTabs();$("#tabs button[aria-selected=true]").focus()});
 drawTabs();
-var UN=[[2973,"Personas encuestadas","Jefes de hogar e integrantes registrados en la base.",1],[6060,"Personas censadas, 2018","Censo Nacional de Población y Vivienda, registro directo.",0],[6903,"Proyección para 2027","DANE, proyecciones 2018-2035. Es una serie distinta de la estimación ajustada.",0],[11598,"Estimación ajustada, 2018","DANE, corregida por omisión censal. Es la que reconoce la Consultiva.",0]];
+var UN=[[2973,"Personas encuestadas","Jefes de hogar e integrantes registrados en la base.",1],[6060,"Personas censadas, 2018","Censo Nacional de Población y Vivienda, registro directo.",0],[6903,"Proyección para 2027","DANE, proyecciones 2018-2035. Es una serie distinta de la estimación ajustada.",0],[11598,"Estimación ajustada, 2018","Atribuida al DANE, corregida por omisión censal. Su documento de origen está por confirmar.",0]];
 $("#uni").innerHTML=UN.map(function(u){return '<div class="u"><b class="num">'+miles(u[0])+'</b><div class="tr" role="img" aria-label="'+miles(u[0])+' personas"><i class="'+(u[3]?"me":"")+'" style="width:'+(u[0]/11598*100)+'%"></i></div><p><strong style="color:var(--ink)">'+u[1]+".</strong> "+u[2]+"</p></div>"}).join("");
 
 /* 08 Política y diferencias con el informe preliminar */
